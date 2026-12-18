@@ -1,5 +1,8 @@
 # 日本語 Dojo — Japanese Zero to Hero
 
+> **[Open the English interactive course](Learn.html)**
+> Download the HTML file and open it in your browser. Each of the 42 chapters has three checked steps. Progress stays in this browser when local storage is available. The original course is documented below.
+
 เว็บเรียนภาษาญี่ปุ่นแบบ Local-first สำหรับผู้เรียนภาษาไทย เรียนได้จากศูนย์จนถึงหัวข้อขั้นสูง และติดตามความก้าวหน้าในเบราว์เซอร์ของตนเอง
 
 ## Quick start (Windows)

@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese • Fieldnotes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#183b35;font:16px/1.55 system-ui,sans-serif;--ink:#143f36;--lime:#d8f89f;--border:#d9e1da}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:12px 19px;background:#e9efe9;font-weight:650}button:disabled{cursor:default;opacity:.55}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d18836;outline-offset:3px}
+aside{position:fixed;inset:0 auto 0 0;width:310px;background:var(--ink);color:white;display:flex;flex-direction:column;padding:28px 17px 12px}
+.brand{font:italic 29px Georgia;display:flex;gap:10px;align-items:center}.brand b{background:var(--lime);width:30px;height:26px;clip-path:polygon(0 0,45% 17%,45% 100%,0 82%,0 0,55% 17%,100% 0,100% 82%,55% 100%,55% 17%)}aside header{padding:0 10px}aside h2{font-size:20px;margin:30px 0 8px}progress{width:100%;height:7px;accent-color:var(--lime);display:block;margin:12px 0}progress::-webkit-progress-bar{background:#42675d;border-radius:6px}progress::-webkit-progress-value{background:var(--lime);border-radius:6px}
+aside p{color:#cae2d9;font-size:13px;margin:0 0 22px}nav{overflow:auto;scrollbar-width:thin;scrollbar-color:#598075 transparent}nav button{display:flex;gap:10px;text-align:left;align-items:baseline;width:100%;font-size:14px;padding:12px 9px;background:none;font-weight:500}nav span{font:13px monospace;color:#c2d9cd}nav i{margin-left:auto;font-style:normal;color:var(--lime)}nav button[aria-current]{background:#305d50;color:var(--lime)}nav button:enabled:hover{background:#406e5e}
+main{margin-left:310px;padding:30px 5vw 70px}article{max-width:825px;margin:auto}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.meta{color:#526b63;font-size:13px}.eyebrow{font:700 12px/1.5 monospace;letter-spacing:1.4px;text-transform:uppercase;color:#427161}
+h1{font:clamp(35px,4.3vw,58px)/1.07 Georgia;letter-spacing:-1px;margin:25px 0 20px}.guide{background:#e4eddb;border-radius:17px;padding:21px 25px;position:relative;overflow:hidden}.guide p{margin:7px 0 0;font-size:18px;max-width:94%}.guide:after{content:"";position:absolute;width:110px;height:160px;background:repeating-radial-gradient(ellipse,transparent 0 6px,#84ab8150 7px 8px);right:-63px;top:-65px;transform:rotate(32deg)}
+.steps{display:flex;gap:8px;margin:24px 0 12px}.steps div{flex:1;border-top:4px solid #d8dfd8;padding-top:7px;font-size:13px;color:#62726e}.steps .current,.steps .done{color:var(--ink);border-color:#25745d;font-weight:700}
+section{border:1px solid var(--border);border-radius:20px;padding:clamp(18px,3vw,34px);background:white;box-shadow:0 8px 22px #29453506}h2{line-height:1.3}section h2{margin:6px 0 19px;font-size:clamp(21px,2vw,27px);overflow-wrap:anywhere}label{display:flex;gap:14px;align-items:center;border:1px solid #ccd8cf;border-radius:12px;padding:13px;margin:9px 0;cursor:pointer;overflow-wrap:anywhere}label:hover{background:#f6faef}label:has(:checked){background:#eff9de;border-color:#40744b;box-shadow:inset 0 0 0 1px #40744b}input[type=radio]{accent-color:var(--ink);width:18px;height:18px;flex:none}input[type=text]{padding:14px;border:1px solid #90ad9d;border-radius:10px;width:100%}.primary{background:var(--ink);color:white}.primary:enabled:hover{background:#246656}.actions{margin-top:20px}.quiet{background:transparent;text-decoration:underline;padding:6px 0;font-size:14px}.note{padding:15px;background:#e9f6e4;border-radius:10px;margin-top:15px;overflow-wrap:anywhere}.error{color:#8e3c18;background:#fff0e3}details{margin-top:20px}summary{cursor:pointer}#menu{display:none}#feedback:empty{display:none}#sound{margin-top:10px}#save{font-size:13px;color:#526b63}#review p{overflow-wrap:anywhere}
+@media(max-width:850px){aside{position:static;width:100%;padding:17px 12px}aside h2{margin:12px 0 0;font-size:17px}aside p{margin:0}#menu{display:block;background:#305d50;font-size:14px;padding:8px 12px}nav{display:none;max-height:42vh;margin-top:16px}nav.open{display:block}main{margin:0;padding:22px 4vw}h1{margin:18px 0}.guide{padding:17px}.guide p{font-size:16px}.steps{margin-top:18px}.brand{font-size:24px}}
+</style>
+</head>
+<body>
+<aside><header><div class="line"><div class="brand"><b></b>Fieldnotes</div><button id="menu" aria-expanded="false" aria-controls="list">Chapters ☰</button></div>
+<h2>Japanese</h2><progress aria-label="Course progress"></progress><p id="progress"></p></header><nav id="list" aria-label="Chapters"></nav></aside>
+<main><article>
+<div class="line"><span class="eyebrow" id="number"></span><span id="save"></span></div>
+<h1 tabindex="-1"></h1>
+<div class="guide"><div class="eyebrow">How to approach it</div><p id="lesson"></p></div>
+<div class="steps"></div>
+<section><div class="eyebrow" id="task"></div><h2 id="question"></h2>
+<form><div id="answers" role="group" aria-labelledby="question"></div>
+<div id="feedback" aria-live="polite"></div>
+<div class="line actions"><button type="button" class="quiet" id="hint">Show a hint</button><button class="primary" id="check">Check answer →</button></div></form>
+<div id="review"></div></section>
+<p class="meta">Complete each step in order. You can revisit any finished chapter from the chapter list.</p>
+</article></main>
+<script type="application/json" id="course">{
+ "key": "Japanes",
+ "lang": "ja-JP",
+ "chapters": [
+  {
+   "title": "Hiragana vowels",
+   "lesson": "Start with あ a, い i and う u. Read one sound per character.",
+   "steps": [
+    [
+     "Read a",
+     "あ"
+    ],
+    [
+     "Read i",
+     "い"
+    ],
+    [
+     "Read u",
+     "う"
+    ]
+   ]
+  },
+  {
+   "title": "Hiragana rows",
+   "lesson": "The vowel stays constant across the a column. Change the initial consonant.",
+   "steps": [
+    [
+     "Read ha",
+     "は"
+    ],
+    [
+     "Read ma",
+     "ま"
+    ],
+    [
+     "Read ra",
+     "ら"
+    ]
+   ]
+  },
+  {
+   "title": "Kana timing",
+   "lesson": "A small ゃ combines with the preceding kana. A small っ adds a beat before a consonant. An extra vowel can lengthen a sound.",
+   "steps": [
+    [
+     "kya",
+     "きゃ"
+    ],
+    [
+     "kitte",
+     "きって"
+    ],
+    [
+     "gakkō",
+     "がっこう"
+    ]
+   ]
+  },
+  {
+   "title": "Katakana loans",
+   "lesson": "Read borrowed words sound by sound. The bar ー lengthens the preceding vowel.",
+   "steps": [
+    [
+     "Coffee, kōhī",
+     "コーヒー"
+    ],
+    [
+     "Camera, kamera",
+     "カメラ"
+    ],
+    [
+     "Bus, basu",
+     "バス"
+    ]
+   ]
+  },
+  {
+   "title": "Kanji readings",
+   "lesson": "Learn a reading with a complete word. 日 changes with its neighbors.",
+   "steps": [
+    [
+     "Japan, Nihon",
+     "日本"
+    ],
+    [
+     "Sunday, nichiyōbi",
+     "日曜日"
+    ],
+    [
+     "Today, kyō",
+     "今日"
+    ]
+   ]
+  },
+  {
+   "title": "Daily greetings",
+   "lesson": "Choose an expression that fits the time or situation.",
+   "steps": [
+    [
+     "Good morning",
+     "おはようございます"
+    ],
+    [
+     "Good evening",
+     "こんばんは"
+    ],
+    [
+     "Thank you",
+     "ありがとうございます"
+    ]
+   ]
+  },
+  {
+   "title": "Noun particles",
+   "lesson": "Read は as wa when marking a topic. Use も to include another person and の to connect an owner.",
+   "steps": [
+    [
+     "As for me, 私___学生です",
+     "は"
+    ],
+    [
+     "Me too, 私___学生です",
+     "も"
+    ],
+    [
+     "My book, 私___本",
+     "の"
+    ]
+   ]
+  },
+  {
+   "title": "Demonstratives",
+   "lesson": "Choose by distance from the speaker and listener.",
+   "steps": [
+    [
+     "This near me",
+     "これ"
+    ],
+    [
+     "That near you",
+     "それ"
+    ],
+    [
+     "That far from both",
+     "あれ"
+    ]
+   ]
+  },
+  {
+   "title": "Verb particles",
+   "lesson": "Identify the role of the noun before the verb.",
+   "steps": [
+    [
+     "Object, 水___飲みます",
+     "を"
+    ],
+    [
+     "Action location, 図書館___読みます",
+     "で"
+    ],
+    [
+     "Destination using the directional particle, 学校___行きます",
+     "へ"
+    ]
+   ]
+  },
+  {
+   "title": "Adjective modifiers",
+   "lesson": "An i-adjective keeps its final い. A na-adjective takes な before a noun.",
+   "steps": [
+    [
+     "A high mountain",
+     "高い山"
+    ],
+    [
+     "A quiet room",
+     "静かな部屋"
+    ],
+    [
+     "A lively town",
+     "にぎやかな町"
+    ]
+   ]
+  },
+  {
+   "title": "Existence",
+   "lesson": "Use います for people and animals, あります for objects. Read the noun to identify what is present.",
+   "steps": [
+    [
+     "There is a cat",
+     "猫がいます。"
+    ],
+    [
+     "There is a book",
+     "本があります。"
+    ],
+    [
+     "There is a teacher",
+     "先生がいます。"
+    ]
+   ]
+  },
+  {
+   "title": "Polite requests",
+   "lesson": "Form a request by putting the te-form before ください.",
+   "steps": [
+    [
+     "Please look",
+     "見てください。"
+    ],
+    [
+     "Please wait",
+     "待ってください。"
+    ],
+    [
+     "Please read",
+     "読んでください。"
+    ]
+   ]
+  },
+  {
+   "title": "Reporting thoughts",
+   "lesson": "Put a plain-form clause before と思います. Check tense and polarity.",
+   "steps": [
+    [
+     "I think they will go",
+     "行くと思います。"
+    ],
+    [
+     "I think they went",
+     "行ったと思います。"
+    ],
+    [
+     "I think they will not go",
+     "行かないと思います。"
+    ]
+   ]
+  },
+  {
+   "title": "Ability",
+   "lesson": "Identify what the speaker can do from the potential verb.",
+   "steps": [
+    [
+     "Can eat",
+     "食べられます"
+    ],
+    [
+     "Can read",
+     "読めます"
+    ],
+    [
+     "Can come",
+     "来られます"
+    ]
+   ]
+  },
+  {
+   "title": "Event sequence",
+   "lesson": "Distinguish previous experience from actions before or after another event.",
+   "steps": [
+    [
+     "Have been to Japan",
+     "日本に行ったことがあります。"
+    ],
+    [
+     "Before eating",
+     "食べる前に"
+    ],
+    [
+     "After eating",
+     "食べてから"
+    ]
+   ]
+  },
+  {
+   "title": "Gift perspective",
+   "lesson": "Follow the gift relative to the speaker. Focus on who gives or receives.",
+   "steps": [
+    [
+     "I give to a friend",
+     "友達にあげます。"
+    ],
+    [
+     "A friend gives to me",
+     "友達がくれます。"
+    ],
+    [
+     "I receive from a friend",
+     "友達にもらいます。"
+    ]
+   ]
+  },
+  {
+   "title": "Conditional meaning",
+   "lesson": "Read the clause ending to tell a condition from a reason or concession.",
+   "steps": [
+    [
+     "If it rains",
+     "雨が降ったら"
+    ],
+    [
+     "Because it is raining",
+     "雨が降っているので"
+    ],
+    [
+     "Even if it rains",
+     "雨が降っても"
+    ]
+   ]
+  },
+  {
+   "title": "Rules",
+   "lesson": "Look at the ending following the action to decide what the rule permits.",
+   "steps": [
+    [
+     "Must go",
+     "行かなければなりません。"
+    ],
+    [
+     "May go",
+     "行ってもいいです。"
+    ],
+    [
+     "Must not go",
+     "行ってはいけません。"
+    ]
+   ]
+  },
+  {
+   "title": "Transitivity",
+   "lesson": "Watch whether the door changes by itself or someone acts on it.",
+   "steps": [
+    [
+     "The door opens",
+     "ドアが開く。"
+    ],
+    [
+     "Someone opens the door",
+     "ドアを開ける。"
+    ],
+    [
+     "The door is open",
+     "ドアが開いている。"
+    ]
+   ]
+  },
+  {
+   "title": "Verb voice",
+   "lesson": "Compare the base, passive and causative forms of 書く.",
+   "steps": [
+    [
+     "Write",
+     "書く"
+    ],
+    [
+     "Be written",
+     "書かれる"
+    ],
+    [
+     "Make someone write",
+     "書かせる"
+    ]
+   ]
+  },
+  {
+   "title": "Evidence sources",
+   "lesson": "Distinguish visual appearance, a reported statement and an inference.",
+   "steps": [
+    [
+     "Looks tasty",
+     "おいしそうだ。"
+    ],
+    [
+     "I hear it is tasty",
+     "おいしいそうだ。"
+    ],
+    [
+     "It seems tasty from the evidence",
+     "おいしいようだ。"
+    ]
+   ]
+  },
+  {
+   "title": "Habit formation",
+   "lesson": "Notice the difference between an intentional routine, a resulting ability and a decision.",
+   "steps": [
+    [
+     "Make an effort to read daily",
+     "毎日読むようにしている。"
+    ],
+    [
+     "Became able to read",
+     "読めるようになった。"
+    ],
+    [
+     "Decided to read",
+     "読むことにした。"
+    ]
+   ]
+  },
+  {
+   "title": "Contrast",
+   "lesson": "Identify why two clauses are connected.",
+   "steps": [
+    [
+     "Although it is expensive",
+     "高いのに"
+    ],
+    [
+     "Because it is expensive",
+     "高いので"
+    ],
+    [
+     "If it is expensive",
+     "高ければ"
+    ]
+   ]
+  },
+  {
+   "title": "Public notices",
+   "lesson": "Read 工事のため、月曜日は正面入口を閉鎖します。Identify why, when and where.",
+   "steps": [
+    [
+     "Reason",
+     "工事"
+    ],
+    [
+     "Day",
+     "月曜日"
+    ],
+    [
+     "Affected entrance",
+     "正面入口"
+    ]
+   ]
+  },
+  {
+   "title": "Partial negation",
+   "lesson": "Check whether the negative applies to everyone or only to the claim of unanimity.",
+   "steps": [
+    [
+     "Everyone agrees",
+     "全員が賛成だ。"
+    ],
+    [
+     "Not everyone agrees",
+     "全員が賛成というわけではない。"
+    ],
+    [
+     "Nobody agrees",
+     "誰も賛成していない。"
+    ]
+   ]
+  },
+  {
+   "title": "Formal scope",
+   "lesson": "Identify the relationship between the noun and the rest of the statement.",
+   "steps": [
+    [
+     "Regarding the issue",
+     "問題に関して"
+    ],
+    [
+     "Toward customers",
+     "顧客に対して"
+    ],
+    [
+     "In the meeting",
+     "会議において"
+    ]
+   ]
+  },
+  {
+   "title": "Risk statements",
+   "lesson": "Distinguish a recurring tendency, a possible bad outcome and a definite event.",
+   "steps": [
+    [
+     "Tends to be late",
+     "遅れがちだ。"
+    ],
+    [
+     "There is a risk of delay",
+     "遅れるおそれがある。"
+    ],
+    [
+     "Was delayed",
+     "遅れた。"
+    ]
+   ]
+  },
+  {
+   "title": "Respectful speech",
+   "lesson": "Choose the verb for seeing based on whose action is described.",
+   "steps": [
+    [
+     "Plain form",
+     "見る"
+    ],
+    [
+     "Honor a guest’s action",
+     "ご覧になる"
+    ],
+    [
+     "Humbly describe my own action",
+     "拝見する"
+    ]
+   ]
+  },
+  {
+   "title": "Argument markers",
+   "lesson": "Choose a connector based on the function of the next sentence.",
+   "steps": [
+    [
+     "Give an example",
+     "例えば"
+    ],
+    [
+     "Introduce opposition",
+     "しかし"
+    ],
+    [
+     "Draw a conclusion",
+     "したがって"
+    ]
+   ]
+  },
+  {
+   "title": "Task instructions",
+   "lesson": "Read まず資料を確認し、次に部長に連絡して、最後に報告してください。Follow the sequence words.",
+   "steps": [
+    [
+     "First",
+     "資料を確認する"
+    ],
+    [
+     "Next",
+     "部長に連絡する"
+    ],
+    [
+     "Last",
+     "報告する"
+    ]
+   ]
+  },
+  {
+   "title": "Strong assertions",
+   "lesson": "Distinguish exclusivity, emphatic identification and possibility.",
+   "steps": [
+    [
+     "No one but her",
+     "彼女をおいてほかにいない。"
+    ],
+    [
+     "Precisely the result of effort",
+     "努力の結果にほかならない。"
+    ],
+    [
+     "May be possible",
+     "可能かもしれない。"
+    ]
+   ]
+  },
+  {
+   "title": "Formal eligibility",
+   "lesson": "Check whether a factor changes the result or is explicitly excluded.",
+   "steps": [
+    [
+     "Depending on results",
+     "結果いかんで"
+    ],
+    [
+     "Regardless of age",
+     "年齢を問わず"
+    ],
+    [
+     "Limited to members",
+     "会員に限り"
+    ]
+   ]
+  },
+  {
+   "title": "Event timing",
+   "lesson": "Read the link between actions to identify repetition or immediacy.",
+   "steps": [
+    [
+     "Forget repeatedly as soon as I learn",
+     "覚えるそばから忘れる。"
+    ],
+    [
+     "Leave the moment the bell rings",
+     "ベルが鳴るや否や出発する。"
+    ],
+    [
+     "Leave before the bell rings",
+     "ベルが鳴る前に出発する。"
+    ]
+   ]
+  },
+  {
+   "title": "Evaluative language",
+   "lesson": "Look for the speaker’s judgment of value or exception.",
+   "steps": [
+    [
+     "Worth reading",
+     "読むに値する"
+    ],
+    [
+     "Cannot bear to watch",
+     "見るに堪えない"
+    ],
+    [
+     "Except in emergencies",
+     "緊急時を除いて"
+    ]
+   ]
+  },
+  {
+   "title": "Editorial stance",
+   "lesson": "Distinguish recommendation, caution and certainty by sentence endings.",
+   "steps": [
+    [
+     "Should reconsider",
+     "再考すべきだ。"
+    ],
+    [
+     "Cannot assert it",
+     "断言はできない。"
+    ],
+    [
+     "No doubt",
+     "間違いない。"
+    ]
+   ]
+  },
+  {
+   "title": "Indirect replies",
+   "lesson": "Context matters. In a scheduling exchange, interpret an unfinished hesitation cautiously.",
+   "steps": [
+    [
+     "Likely hesitation about today",
+     "今日はちょっと…。"
+    ],
+    [
+     "Explicit acceptance",
+     "ぜひお願いします。"
+    ],
+    [
+     "Offer another day",
+     "明日はいかがですか。"
+    ]
+   ]
+  },
+  {
+   "title": "Business email",
+   "lesson": "Follow the conventional order of a professional message.",
+   "steps": [
+    [
+     "Opening acknowledgment",
+     "お世話になっております。"
+    ],
+    [
+     "Request a check",
+     "ご確認をお願いいたします。"
+    ],
+    [
+     "Apologize for a late reply",
+     "返信が遅くなり申し訳ありません。"
+    ]
+   ]
+  },
+  {
+   "title": "Meeting negotiation",
+   "lesson": "Read how much commitment the speaker makes.",
+   "steps": [
+    [
+     "Agree",
+     "賛成です。"
+    ],
+    [
+     "Take away for consideration",
+     "持ち帰って検討します。"
+    ],
+    [
+     "Suggest an alternative",
+     "別案を提案します。"
+    ]
+   ]
+  },
+  {
+   "title": "Incident report",
+   "lesson": "Distinguish the event from the ongoing investigation and eventual restoration.",
+   "steps": [
+    [
+     "Outage occurred",
+     "障害が発生しました。"
+    ],
+    [
+     "Investigating the cause",
+     "原因を調査中です。"
+    ],
+    [
+     "Service restored",
+     "サービスが復旧しました。"
+    ]
+   ]
+  },
+  {
+   "title": "Source attribution",
+   "lesson": "Keep an external claim separate from the author’s own judgment.",
+   "steps": [
+    [
+     "According to the survey",
+     "調査によると"
+    ],
+    [
+     "In my view",
+     "私の考えでは"
+    ],
+    [
+     "For instance",
+     "例えば"
+    ]
+   ]
+  },
+  {
+   "title": "Speaking register",
+   "lesson": "Express the same request with increasing distance between speakers.",
+   "steps": [
+    [
+     "Casual request to wait",
+     "待って。"
+    ],
+    [
+     "Standard polite request",
+     "待ってください。"
+    ],
+    [
+     "Formal customer request",
+     "お待ちください。"
+    ]
+   ]
+  },
+  {
+   "title": "Visitor briefing",
+   "lesson": "Guide a visitor through arrival, the meeting and departure.",
+   "steps": [
+    [
+     "Please come this way",
+     "こちらへどうぞ。"
+    ],
+    [
+     "Let us begin the meeting",
+     "会議を始めましょう。"
+    ],
+    [
+     "Thank you for coming today",
+     "本日はお越しいただきありがとうございました。"
+    ]
+   ]
+  }
+ ]
+}</script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const {key,lang,chapters} = JSON.parse($('#course').textContent);
+const storageKey = 'fieldnotes.v1.' + key;
+const total = chapters.length * 3;
+let high = 0, saved = true;
+try {
+  const n = Number(localStorage.getItem(storageKey));
+  if (Number.isInteger(n) && n >= 0 && n <= total) high = n;
+  localStorage.setItem(storageKey,String(high));
+} catch { saved = false; }
+let position = high, passed = false;
+function status(){
+  $('#save').textContent = saved ? 'Progress saved on this device' : 'Storage unavailable · session only';
+  $('progress').max = total;
+  $('progress').value = high;
+  $('#progress').textContent = Math.floor(high/3) + ' of ' + chapters.length + ' chapters complete · ' + Math.floor(high*100/total) + '%';
+}
+function add(parent,tag,text,cls){
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (cls) node.className = cls;
+  parent.append(node);
+  return node;
+}
+function showMenu(open){
+  $('#list').classList.toggle('open',open);
+  $('#menu').setAttribute('aria-expanded',String(open));
+  if(open) $('nav [aria-current]')?.scrollIntoView({block:'nearest'});
+}
+$('#menu').onclick = () => showMenu(!$('#list').classList.contains('open'));
+function jump(to){
+  if(to > high || to < 0) return;
+  position = to;
+  showMenu(false);
+  render();
+  $('h1').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function sidebar(index){
+  status();
+  const list = $('#list');
+  list.replaceChildren();
+  chapters.forEach((c,i)=>{
+    const item = add(list,'button','');
+    add(item,'span',String(i+1).padStart(2,'0'));
+    add(item,'strong',c.title);
+    item.disabled = i*3 > high;
+    if(i === index) item.setAttribute('aria-current','step');
+    if(i*3+3 <= high) add(item,'i','✓');
+    item.onclick = () => jump(i*3+3 <= high ? i*3 : high);
+  });
+  const active = $('nav [aria-current]');
+  if(active) list.scrollTop = Math.max(0, active.offsetTop-list.offsetTop-90);
+}
+function speak(parent,answer){
+  if(!lang || !window.speechSynthesis) return;
+  const phrase = lang==='zh-CN' ? answer.split(' ')[0] : answer;
+  const btn = add(parent,'button','Listen to the answer','quiet');
+  btn.type='button';
+  btn.id='sound';
+  btn.onclick=()=>{
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(phrase);
+    utterance.lang=lang;
+    utterance.rate=.82;
+    utterance.onerror=()=>{btn.textContent='Voice unavailable on this device';};
+    speechSynthesis.speak(utterance);
+  };
+}
+function feedback(message,error=false){
+  const box = $('#feedback');
+  box.replaceChildren();
+  return add(box,'div',message,error?'note error':'note');
+}
+function render(){
+  passed=false;
+  const index=Math.floor(position/3), step=position%3;
+  sidebar(index);
+  for(const id of ['.steps','#answers','#feedback','#review']) $(id).replaceChildren();
+  const form=$('form'), check=$('#check'), hint=$('#hint'), review=$('#review');
+  form.hidden=position===total;
+  $('#number').textContent = position===total ? 'Course complete' : 'Chapter '+String(index+1).padStart(2,'0')+' / '+chapters.length;
+  if(position===total){
+    $('h1').textContent='You finished Japanese!';
+    $('#lesson').textContent='You completed all '+total+' steps. Choose a chapter to practice again. Your record will stay complete.';
+    $('#task').textContent='Review';
+    $('#question').textContent='Can you explain the final problem without notes?';
+    add(review,'button','Practice the final chapter','primary').onclick=()=>jump(total-3);
+    return;
+  }
+  const chapter=chapters[index], pairs=chapter.steps;
+  const [question,answer]=pairs[step];
+  const numberText = text => text.replace('−','-');
+  const numeric=pairs.every(p=>/^-?\d+(\.\d+)?$/.test(numberText(p[1])));
+  $('h1').textContent=chapter.title;
+  $('#lesson').textContent=chapter.lesson;
+  for(let i=0;i<3;i++) add($('.steps'),'div',i<step?'✓ Passed':'Step '+(i+1),i===step?'current':i<step?'done':'');
+  $('#task').textContent=numeric?'Calculate · enter a number':'Choose one answer';
+  $('#question').textContent=question;
+  const choices=$('#answers');
+  if(numeric){
+    const field=add(choices,'input','');
+    field.type='text'; field.inputMode='decimal'; field.name='answer';
+    field.setAttribute('aria-label','Numeric answer');
+    field.placeholder='Your answer';
+  } else {
+    const order=[0,1,2];
+    for(let i=2;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    for(const i of order){
+      const label=add(choices,'label','');
+      const radio=add(label,'input','');
+      radio.type='radio';radio.name='answer';radio.value=pairs[i][1];
+      add(label,'span',pairs[i][1]);
+    }
+  }
+  if(step){
+    const details=add(review,'details','');
+    add(details,'summary','Review earlier answers');
+    pairs.slice(0,step).forEach(([q,a])=>add(details,'p',q+' → '+a));
+  }
+  hint.hidden=false;
+  hint.textContent=numeric?'Show worked example':'Show a hint';
+  let guided=false;
+  check.textContent='Check answer →';
+  hint.onclick=()=>{
+    if(passed) return;
+    if(!guided){
+      guided=true;
+      hint.textContent='Show solution';
+      if(numeric){
+        feedback(chapter.example || chapter.lesson);
+      } else {
+        const [other,option]=pairs[(step+2)%3];
+        feedback('Rule out “'+option+'”. It fits “'+other+'”. Compare that with the current task.');
+      }
+      return;
+    }
+    const box=feedback('Study this match, then enter it yourself. '+question+' → '+answer);
+    speak(box,answer);
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    if(passed){
+      jump(position+1);
+      return;
+    }
+    const value=String(new FormData(form).get('answer')||'').trim();
+    if(!value){feedback(numeric?'Enter a number first.':'Choose an answer first.',true);return;}
+    const correct=numeric ? /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(numberText(value)) && Number(numberText(value))===Number(numberText(answer)) : value===answer;
+    if(!correct){
+      const match=pairs.find(p=>p[1]===value);
+      feedback(match ? 'Try again. “'+value+'” matches “'+match[0]+'”. Look for the difference.' : 'Try again. Check the numbers and units. '+chapter.lesson,true);
+      return;
+    }
+    passed=true;
+    choices.querySelectorAll('input').forEach(input=>input.disabled=true);
+    hint.hidden=true;
+    const box=feedback('Correct! '+question+' → '+answer);
+    speak(box,answer);
+    if(position===high){
+      high++;
+      try {localStorage.setItem(storageKey,String(high));} catch {saved=false;}
+    }
+    sidebar(index);
+    $('.steps').children[step].textContent='✓ Passed';
+    check.textContent=position+1===total?'Finish course →':step===2?'Next chapter →':'Next step →';
+    if(step===2 && high>position+1){
+      const resume=add(review,'button','Return to saved progress','quiet');
+      resume.onclick=()=>jump(high);
+    }
+    check.focus({preventScroll:true});
+  };
+}
+render();
+</script></body></html>

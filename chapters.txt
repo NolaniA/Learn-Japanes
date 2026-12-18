@@ -1,0 +1,42 @@
+Hiragana vowels|Start with あ a, い i and う u. Read one sound per character.|Read a~あ|Read i~い|Read u~う
+Hiragana rows|The vowel stays constant across the a column. Change the initial consonant.|Read ha~は|Read ma~ま|Read ra~ら
+Kana timing|A small ゃ combines with the preceding kana. A small っ adds a beat before a consonant. An extra vowel can lengthen a sound.|kya~きゃ|kitte~きって|gakkō~がっこう
+Katakana loans|Read borrowed words sound by sound. The bar ー lengthens the preceding vowel.|Coffee, kōhī~コーヒー|Camera, kamera~カメラ|Bus, basu~バス
+Kanji readings|Learn a reading with a complete word. 日 changes with its neighbors.|Japan, Nihon~日本|Sunday, nichiyōbi~日曜日|Today, kyō~今日
+Daily greetings|Choose an expression that fits the time or situation.|Good morning~おはようございます|Good evening~こんばんは|Thank you~ありがとうございます
+Noun particles|Read は as wa when marking a topic. Use も to include another person and の to connect an owner.|As for me, 私___学生です~は|Me too, 私___学生です~も|My book, 私___本~の
+Demonstratives|Choose by distance from the speaker and listener.|This near me~これ|That near you~それ|That far from both~あれ
+Verb particles|Identify the role of the noun before the verb.|Object, 水___飲みます~を|Action location, 図書館___読みます~で|Destination using the directional particle, 学校___行きます~へ
+Adjective modifiers|An i-adjective keeps its final い. A na-adjective takes な before a noun.|A high mountain~高い山|A quiet room~静かな部屋|A lively town~にぎやかな町
+Existence|Use います for people and animals, あります for objects. Read the noun to identify what is present.|There is a cat~猫がいます。|There is a book~本があります。|There is a teacher~先生がいます。
+Polite requests|Form a request by putting the te-form before ください.|Please look~見てください。|Please wait~待ってください。|Please read~読んでください。
+Reporting thoughts|Put a plain-form clause before と思います. Check tense and polarity.|I think they will go~行くと思います。|I think they went~行ったと思います。|I think they will not go~行かないと思います。
+Ability|Identify what the speaker can do from the potential verb.|Can eat~食べられます|Can read~読めます|Can come~来られます
+Event sequence|Distinguish previous experience from actions before or after another event.|Have been to Japan~日本に行ったことがあります。|Before eating~食べる前に|After eating~食べてから
+Gift perspective|Follow the gift relative to the speaker. Focus on who gives or receives.|I give to a friend~友達にあげます。|A friend gives to me~友達がくれます。|I receive from a friend~友達にもらいます。
+Conditional meaning|Read the clause ending to tell a condition from a reason or concession.|If it rains~雨が降ったら|Because it is raining~雨が降っているので|Even if it rains~雨が降っても
+Rules|Look at the ending following the action to decide what the rule permits.|Must go~行かなければなりません。|May go~行ってもいいです。|Must not go~行ってはいけません。
+Transitivity|Watch whether the door changes by itself or someone acts on it.|The door opens~ドアが開く。|Someone opens the door~ドアを開ける。|The door is open~ドアが開いている。
+Verb voice|Compare the base, passive and causative forms of 書く.|Write~書く|Be written~書かれる|Make someone write~書かせる
+Evidence sources|Distinguish visual appearance, a reported statement and an inference.|Looks tasty~おいしそうだ。|I hear it is tasty~おいしいそうだ。|It seems tasty from the evidence~おいしいようだ。
+Habit formation|Notice the difference between an intentional routine, a resulting ability and a decision.|Make an effort to read daily~毎日読むようにしている。|Became able to read~読めるようになった。|Decided to read~読むことにした。
+Contrast|Identify why two clauses are connected.|Although it is expensive~高いのに|Because it is expensive~高いので|If it is expensive~高ければ
+Public notices|Read 工事のため、月曜日は正面入口を閉鎖します。Identify why, when and where.|Reason~工事|Day~月曜日|Affected entrance~正面入口
+Partial negation|Check whether the negative applies to everyone or only to the claim of unanimity.|Everyone agrees~全員が賛成だ。|Not everyone agrees~全員が賛成というわけではない。|Nobody agrees~誰も賛成していない。
+Formal scope|Identify the relationship between the noun and the rest of the statement.|Regarding the issue~問題に関して|Toward customers~顧客に対して|In the meeting~会議において
+Risk statements|Distinguish a recurring tendency, a possible bad outcome and a definite event.|Tends to be late~遅れがちだ。|There is a risk of delay~遅れるおそれがある。|Was delayed~遅れた。
+Respectful speech|Choose the verb for seeing based on whose action is described.|Plain form~見る|Honor a guest’s action~ご覧になる|Humbly describe my own action~拝見する
+Argument markers|Choose a connector based on the function of the next sentence.|Give an example~例えば|Introduce opposition~しかし|Draw a conclusion~したがって
+Task instructions|Read まず資料を確認し、次に部長に連絡して、最後に報告してください。Follow the sequence words.|First~資料を確認する|Next~部長に連絡する|Last~報告する
+Strong assertions|Distinguish exclusivity, emphatic identification and possibility.|No one but her~彼女をおいてほかにいない。|Precisely the result of effort~努力の結果にほかならない。|May be possible~可能かもしれない。
+Formal eligibility|Check whether a factor changes the result or is explicitly excluded.|Depending on results~結果いかんで|Regardless of age~年齢を問わず|Limited to members~会員に限り
+Event timing|Read the link between actions to identify repetition or immediacy.|Forget repeatedly as soon as I learn~覚えるそばから忘れる。|Leave the moment the bell rings~ベルが鳴るや否や出発する。|Leave before the bell rings~ベルが鳴る前に出発する。
+Evaluative language|Look for the speaker’s judgment of value or exception.|Worth reading~読むに値する|Cannot bear to watch~見るに堪えない|Except in emergencies~緊急時を除いて
+Editorial stance|Distinguish recommendation, caution and certainty by sentence endings.|Should reconsider~再考すべきだ。|Cannot assert it~断言はできない。|No doubt~間違いない。
+Indirect replies|Context matters. In a scheduling exchange, interpret an unfinished hesitation cautiously.|Likely hesitation about today~今日はちょっと…。|Explicit acceptance~ぜひお願いします。|Offer another day~明日はいかがですか。
+Business email|Follow the conventional order of a professional message.|Opening acknowledgment~お世話になっております。|Request a check~ご確認をお願いいたします。|Apologize for a late reply~返信が遅くなり申し訳ありません。
+Meeting negotiation|Read how much commitment the speaker makes.|Agree~賛成です。|Take away for consideration~持ち帰って検討します。|Suggest an alternative~別案を提案します。
+Incident report|Distinguish the event from the ongoing investigation and eventual restoration.|Outage occurred~障害が発生しました。|Investigating the cause~原因を調査中です。|Service restored~サービスが復旧しました。
+Source attribution|Keep an external claim separate from the author’s own judgment.|According to the survey~調査によると|In my view~私の考えでは|For instance~例えば
+Speaking register|Express the same request with increasing distance between speakers.|Casual request to wait~待って。|Standard polite request~待ってください。|Formal customer request~お待ちください。
+Visitor briefing|Guide a visitor through arrival, the meeting and departure.|Please come this way~こちらへどうぞ。|Let us begin the meeting~会議を始めましょう。|Thank you for coming today~本日はお越しいただきありがとうございました。
